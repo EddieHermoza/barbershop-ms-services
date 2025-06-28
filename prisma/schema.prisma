@@ -14,11 +14,13 @@ datasource db {
 }
 
 model Service {
-  id          Int             @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
+  created     DateTime @default(now())
+  updated     DateTime @updatedAt
   name        String
   description String
-  price       Decimal         @db.Decimal(10, 2)
-  img         String?
-  isActive    Boolean         @default(false)
-  isArchived  Boolean         @default(false)
+  price       Decimal  @db.Decimal(10, 2)
+  img         String   @default("PENDIENTE")
+  isActive    Boolean  @default(true)
+  isArchived  Boolean  @default(false)
 }

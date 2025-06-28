@@ -14,9 +14,10 @@ export class ServicesService extends PrismaClient implements OnModuleInit {
     await this.$connect()
   }
   async create(createServiceDto: CreateServiceDto) {
+    const { img, ...rest } = createServiceDto
     try {
       return await this.service.create({
-        data: createServiceDto,
+        data: { ...rest, ...(img && img !== 'PENDIENTE' ? { img } : {}) },
       })
     } catch (e) {
       console.warn(e)
@@ -70,13 +71,14 @@ export class ServicesService extends PrismaClient implements OnModuleInit {
   }
 
   async update(id: number, updateServiceDto: UpdateServiceDto) {
+    const { img, ...rest } = updateServiceDto
     try {
       const updateService = await this.service.update({
         where: {
           id,
           isArchived: false,
         },
-        data: updateServiceDto,
+        data: { ...rest, ...(img && img !== 'PENDIENTE' ? { img } : {}) },
       })
       return updateService
     } catch (e) {
