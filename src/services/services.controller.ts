@@ -21,6 +21,11 @@ export class ServicesController {
     return this.servicesService.findAll(params)
   }
 
+  @MessagePattern('get-available-services')
+  findAvailable() {
+    return this.servicesService.getAvailableServices()
+  }
+
   @MessagePattern('get-service-by-id')
   findOne(@Payload('id', ValidateId) id: number) {
     return this.servicesService.findOne(id)

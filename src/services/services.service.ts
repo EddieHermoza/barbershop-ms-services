@@ -110,6 +110,16 @@ export class ServicesService extends PrismaClient implements OnModuleInit {
     }
   }
 
+  async getAvailableServices() {
+    return await this.service.findMany({
+      where: {
+        isActive: true,
+        isArchived: false,
+      },
+      omit: { isArchived: true },
+    })
+  }
+
   async getServicesByIds(ids: number[]) {
     return await this.service.findMany({
       where: {
