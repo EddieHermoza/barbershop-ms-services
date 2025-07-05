@@ -38,7 +38,7 @@ export class ServicesService extends PrismaClient implements OnModuleInit {
               name: { contains: query, mode: Prisma.QueryMode.insensitive },
             }
           : {},
-        status !== null && status !== undefined ? { status: status } : {},
+        status !== null && status !== undefined ? { isActive: status } : {},
       ],
       isArchived: false,
     }
