@@ -45,4 +45,9 @@ export class ServicesController {
   getServicesByIds(@Payload('ids') ids: number[]) {
     return this.servicesService.getServicesByIds(ids)
   }
+
+  @MessagePattern('get-services-percentage')
+  getServicePercentage() {
+    return this.servicesService.getServicesPercentage()
+  }
 }

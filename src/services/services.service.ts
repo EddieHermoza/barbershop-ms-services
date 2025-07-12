@@ -131,4 +131,25 @@ export class ServicesService extends PrismaClient implements OnModuleInit {
       omit: { isArchived: true, img: true },
     })
   }
+
+  async getServicesPercentage() {
+    const services = await this.service.findMany({
+      where: {
+        isArchived: false,
+      },
+      select: {
+        isActive: true,
+      },
+    })
+
+    const total = services.length
+    const active = services.filter((s) => s.isActive).length
+    const percentage = total > 0 ? Math.round((active / total) * 100) : 0
+
+    return {
+      active,
+      total,
+      percentage,
+    }
+  }
 }
